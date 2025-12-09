@@ -112,7 +112,7 @@ router.post("/login", async (req, res) => {
   }
 });
 
-router.get("/me", async (req, res) => {
+router.get("/me", protect,async (req, res) => {
   try {
     res.status(200).json({
       success: true,
