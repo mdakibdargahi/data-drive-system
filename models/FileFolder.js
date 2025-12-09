@@ -48,9 +48,9 @@ const FileFolderSchema = new mongoose.Schema({
 });
 
 // Update the updatedAt field on save
-FileFolderSchema.pre("save", function (next) {
+FileFolderSchema.pre("save",async function (next) {
   this.updatedAt = Date.now();
-  next();
+  
 });
 
 // Createing index for better query performance

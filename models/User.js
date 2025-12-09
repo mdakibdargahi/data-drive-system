@@ -32,19 +32,71 @@ const UserSchema = new mongoose.Schema({
 });
 
 // Hash password before saving
-UserSchema.pre("save", async function (next) {
+UserSchema.pre('save', async function() {
   // Only hash if password was modified
-  if (!this.isModified("password")) {
-    return next();
+  if (!this.isModified('password')) {
+    return ;
   }
+  
   try {
+    // Generate salt
     const salt = await bcrypt.genSalt(10);
+    // Hash password with salt
     this.password = await bcrypt.hash(this.password, salt);
-    next();
+    ;
   } catch (error) {
-    next(error);
+    throw new Error(err);
   }
 });
+// UserSchema.pre("save", function (next) {
+//   console.log("PRE-SAVE HOOK CALLED"); // Debug log
+  
+//   // Only hash the password if it's modified (or new)
+//   if (!this.isModified("password")) {
+//     console.log("Password not modified, skipping hash"); // Debug log
+//     return next();
+//   }
+
+//   console.log("Hashing password..."); // Debug log
+  
+//   // Hash password
+//   bcrypt.genSalt(10, (err, salt) => {
+//     if (err) {
+//       console.error("Error generating salt:", err); // Debug log
+//       return next(err);
+//     }
+
+//     bcrypt.hash(this.password, salt, (err, hash) => {
+//       if (err) {
+//         console.error("Error hashing password:", err); // Debug log
+//         return next(err);
+//       }
+//       console.log("Password hashed successfully"); // Debug log
+//       this.password = hash;
+//       next();
+//     });
+//   });
+// });
+// UserSchema.pre("save", async function (next) {
+//   console.log("PRE-SAVE HOOK CALLED");
+//   // Only hash the password if it's modified or new
+//   if (!this.isModified("password") && !this.isNew) {
+//     console.log("Password not modified, skipping hash");
+//     return next();
+//   }
+
+//   try {
+//     // Generate salt
+//     console.log("Hashing password...");
+//     const salt = await bcrypt.genSalt(10);
+//     // Hash the password
+//     this.password = await bcrypt.hash(this.password, salt);
+//     console.log("Password hashed successfully");
+//     next();
+//   } catch (error) {
+//     next(error);
+//   }
+// });
 
 // Compare password method
 UserSchema.methods.comparePassword = async function (candidatePassword) {

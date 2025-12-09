@@ -75,10 +75,11 @@ router.post("/folder", protect, async (req, res) => {
       data: folder,
     });
   } catch (error) {
-    res.status(201).json({
-      success: true,
-      message: "Folder created successfully",
-      data: folder,
+    console.error("Create folder error:", error);
+    res.status(500).json({
+      success: false,
+      message: "Server error",
+      error: error.message,
     });
   }
 });

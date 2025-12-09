@@ -2,12 +2,15 @@ const express = require("express");
 const router = express.Router();
 const User = require("../models/User");
 const generateToken = require("../utils/generateToken");
-const { protect } = require('../middleware/authMiddleware');
+const { protect } = require("../middleware/authMiddleware");
 
 //register route
 router.post("/register", async (req, res) => {
+  console.log(`clicked`);
+
   try {
     const { name, email, password } = req.body;
+    console.log(`name...${(name, email, password)}`);
 
     // Validation
     if (!name || !email || !password) {
@@ -32,6 +35,7 @@ router.post("/register", async (req, res) => {
       email,
       password,
     });
+    console.log(`User ${user}`);
 
     // Generate token
     const token = generateToken(user._id);
@@ -60,6 +64,8 @@ router.post("/register", async (req, res) => {
 
 //Login route
 router.post("/login", async (req, res) => {
+  console.log("clicked");
+  
   try {
     const { email, password } = req.body;
 
@@ -112,7 +118,7 @@ router.post("/login", async (req, res) => {
   }
 });
 
-router.get("/me", protect,async (req, res) => {
+router.get("/me", protect, async (req, res) => {
   try {
     res.status(200).json({
       success: true,
