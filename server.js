@@ -1,6 +1,7 @@
 const express = require("express");
 const dotenv = require("dotenv");
 const cors = require("cors");
+const path = require("path");
 const connectDB = require("./config/db");
 
 // Load environment variables
@@ -20,15 +21,18 @@ const app = express();
 app.use(cors());
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
+// Serve static files from uploads directory (for development)
+app.use("/uploads", express.static(path.join(__dirname, "uploads")));
 
 // Routes
 app.use("/api/auth", authRoutes);
 app.use("/api/files", fileRoutes);
 
-// Basic route for testing
-app.get("/", (req, res) => {
+// API Documentation route
+app.get("/api", (req, res) => {
   res.json({
-    message: "Data Drive System API is running!",
+    message: "Data Drive System API",
+    version: "1.0.0",
     endpoints: {
       auth: {
         register: "POST /api/auth/register",
@@ -38,12 +42,25 @@ app.get("/", (req, res) => {
       files: {
         getAll: "GET /api/files (protected)",
         createFolder: "POST /api/files/folder (protected)",
+        uploadSingle: "POST /api/files/upload (protected)",
+        uploadMultiple: "POST /api/files/upload-multiple (protected)",
         getSingle: "GET /api/files/:id (protected)",
+        download: "GET /api/files/download/:id (protected)",
         update: "PUT /api/files/:id (protected)",
         delete: "DELETE /api/files/:id (protected)",
+        emptyTrash: "DELETE /api/files/trash/empty (protected)",
         breadcrumb: "GET /api/files/breadcrumb/:id (protected)",
+        storageStats: "GET /api/files/stats/storage (protected)",
       },
     },
+  });
+});
+
+// Basic route for testing
+app.get("/", (req, res) => {
+  res.json({
+    message: "Data Drive System API is running!",
+    documentation: "Visit /api for endpoint details",
   });
 });
 
